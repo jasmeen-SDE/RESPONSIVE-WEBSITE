@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Box - Blog</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f7f7f7;
+  color:#0e1010;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#0e1010;
+  color:#fff;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+  color:#1ec6b6;
+}
+
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:#fff;
+  margin-left:auto;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#1ec6b6;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#0e1010;
+  padding:20px;
+  transition:0.4s;
+  z-index:2000;
+}
+
+.sidebar.active{ left:0; }
+
+.sidebar h2{
+  color:#1ec6b6;
+  margin-bottom:20px;
+}
+
+.sidebar a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px solid #222;
+}
+
+.sidebar a:hover{ color:#1ec6b6; }
+
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1500;
+}
+
+.overlay.active{ display:block; }
+
+/* ================= BLOG ================= */
+#blog{
+  padding:60px 20px;
+}
+
+.title-wrap{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.sm-title{
+  color:#1ec6b6;
+  font-size:18px;
+}
+
+.lg-title{
+  font-size:32px;
+}
+
+.blog-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.blog-item{
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.blog-item:hover{
+  transform:translateY(-5px);
+}
+
+.blog-item img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.blog-content{
+  padding:15px;
+}
+
+.blog-content span{
+  font-size:12px;
+  color:#888;
+}
+
+.blog-content h3{
+  margin:10px 0;
+  font-size:18px;
+  color:#0e1010;
+}
+
+.blog-content p{
+  font-size:14px;
+  color:#555;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#0e1010;
+  color:#fff;
+  padding:50px 20px 20px;
+  margin-top:50px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.footer-box h3{
+  color:#1ec6b6;
+  margin-bottom:10px;
+}
+
+.footer-box p,
+.footer-box a{
+  color:#ccc;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:20px;
+  border-top:1px solid #333;
+  padding-top:10px;
+  font-size:13px;
+  color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  nav ul{ display:none; }
+  .menu-btn{ display:block; }
+  .blog-row{ grid-template-columns:1fr; }
+  .footer-container{ grid-template-columns:1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <h2>Trip Box</h2>
+  <a href="#">Home</a>
+  <a href="#">Blog</a>
+  <a href="#">Gallery</a>
+  <a href="#">Contact</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Trip Box</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- BLOG -->
+<section id="blog">
+
+<div class="title-wrap">
+  <h2 class="sm-title">Our Stories</h2>
+  <h3 class="lg-title">Latest Blog</h3>
+</div>
+
+<div class="blog-row">
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Travel | 2026</span>
+      <h3>Beach Adventure</h3>
+      <p>Explore beautiful beaches and enjoy peaceful nature views.</p>
+    </div>
+  </div>
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Travel | 2026</span>
+      <h3>Mountain Life</h3>
+      <p>Feel the fresh air and calm environment of mountains.</p>
+    </div>
+  </div>
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Travel | 2026</span>
+      <h3>City Lights</h3>
+      <p>Experience the modern city life and nightlife.</p>
+    </div>
+  </div>
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Nature | 2026</span>
+      <h3>Forest Walk</h3>
+      <p>Walk through green forests and enjoy peace.</p>
+    </div>
+  </div>
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Sunset | 2026</span>
+      <h3>Sunset View</h3>
+      <p>Enjoy amazing sunset moments with calm sky.</p>
+    </div>
+  </div>
+
+  <div class="blog-item">
+    <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=800&q=80">
+    <div class="blog-content">
+      <span>Snow | 2026</span>
+      <h3>Snow Trip</h3>
+      <p>Enjoy snow adventure and winter fun.</p>
+    </div>
+  </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>About</h3>
+      <p>Trip Box is your travel blog and gallery platform.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="blog.html">Blog</a><br>
+      <a href="Galllery.html">Gallery</a><br>
+      <a href="About.html">About</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: info@dardatripbox.com</p>
+      <p>Phone: +91 9876543210</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Trip Box</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

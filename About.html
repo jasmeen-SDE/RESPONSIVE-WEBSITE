@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Box - About</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+:root{
+  --bg:#f7f7f7;
+  --text:#0e1010;
+  --card:#ffffff;
+  --header:#0e1010;
+  --primary:#1ec6b6;
+  --muted:#555;
+  --border:#ddd;
+}
+
+body.dark{
+  --bg:#0e1010;
+  --text:#ffffff;
+  --card:#1a1a1a;
+  --header:#111;
+  --muted:#ccc;
+  --border:#333;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ================= HEADER ================= */
+header{
+  background:var(--header);
+  color:#fff;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--primary);
+}
+
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  margin-left:auto;
+  color:#fff;
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.dark-btn{
+  padding:6px 10px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+  background:var(--primary);
+  color:#fff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:var(--primary);
+}
+
+/* ================= SIDEBAR (RIGHT SIDE FIX) ================= */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:260px;
+  height:100%;
+  background:var(--header);
+  padding:20px;
+  transition:0.4s;
+  z-index:2000;
+}
+
+.sidebar.active{
+  right:0;
+}
+
+.sidebar h2{
+  color:var(--primary);
+  margin-bottom:20px;
+}
+
+.sidebar a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px solid #222;
+}
+
+.sidebar a:hover{
+  color:var(--primary);
+}
+
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1500;
+}
+
+.overlay.active{display:block;}
+
+/* ================= HERO ================= */
+.hero{
+  height:45vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80');
+  background-size:cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  padding:20px;
+}
+
+.hero h1{font-size:38px;}
+.hero p{margin-top:10px;color:#ddd;}
+
+/* ================= ABOUT ================= */
+.about{
+  max-width:1100px;
+  margin:auto;
+  padding:60px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  border-radius:10px;
+}
+
+.about-text h2{
+  font-size:30px;
+  margin-bottom:15px;
+  color:var(--text);
+}
+
+.about-text p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ================= STATS ================= */
+.stats{
+  background:var(--header);
+  color:#fff;
+  padding:60px 20px;
+}
+
+.stats-container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  text-align:center;
+}
+
+.stat-box h3{
+  font-size:28px;
+  color:var(--primary);
+}
+
+.stat-box p{margin-top:5px;color:#ccc;}
+
+/* ================= TEAM ================= */
+.team{
+  padding:60px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.team h2{text-align:center;margin-bottom:40px;}
+
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.team-card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.team-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.team-card h3{margin-top:10px;}
+.team-card p{color:var(--muted);font-size:14px;}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:var(--header);
+  color:#fff;
+  padding:50px 20px 20px;
+  margin-top:50px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.footer-box h3{color:var(--primary);margin-bottom:10px;}
+.footer-box p,.footer-box a{
+  color:#ccc;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:20px;
+  border-top:1px solid #333;
+  padding-top:10px;
+  font-size:13px;
+  color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .menu-btn{display:block;}
+  .about{grid-template-columns:1fr;}
+  .stats-container{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .footer-container{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- SIDEBAR RIGHT SIDE -->
+<div class="sidebar" id="sidebar">
+  <h2>Trip Box</h2>
+  <a href="index.html">Home</a>
+  <a href="blog.html">Blog</a>
+  <a href="Galllery.html">Gallery</a>
+  <a href="About.html">About</a>
+   <a href="contact.html">Contact</a>
+</div>
+
+<header>
+  <div class="logo">Trip Box</div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Blog.html">Blog</a></li>
+      <li><a href="Galllery.html">Gallery</a></li>
+      <li><a href="About.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="dark-btn" onclick="toggleDark()">🌙</button>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>About Trip Box</h1>
+    <p>Learn more about our travel journey and mission</p>
+  </div>
+</section>
+
+<section class="about">
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80">
+  <div class="about-text">
+    <h2>Who We Are</h2>
+    <p>Trip Box is a modern travel platform where we share travel stories, guides, and beautiful destinations around the world.</p>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-container">
+    <div class="stat-box"><h3>120+</h3><p>Destinations</p></div>
+    <div class="stat-box"><h3>50+</h3><p>Blogs</p></div>
+    <div class="stat-box"><h3>30+</h3><p>Countries</p></div>
+    <div class="stat-box"><h3>10K+</h3><p>Users</p></div>
+  </div>
+</section>
+
+<section class="team">
+  <h2>Our Team</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e">
+      <h3>John</h3>
+      <p>Founder</p>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2">
+      <h3>Sarah</h3>
+      <p>Content Creator</p>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d">
+      <h3>Mike</h3>
+      <p>Photographer</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>About</h3>
+      <p>Trip Box travel blog platform.</p>
+    </div>
+    <div class="footer-box">
+      <h3>Links</h3>
+      <a href="#">Home</a><br>
+      <a href="#">Blog</a><br>
+      <a href="#">Gallery</a><br>
+      <a href="#">About</a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: info@tripbox.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Trip Box</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('active');
+  document.getElementById('overlay').classList.toggle('active');
+}
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>

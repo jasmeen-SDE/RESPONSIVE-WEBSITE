@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripBoss - Travel Booking Website</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#1ec6b6;
+      --dark:#0e1010;
+      --light:#f7f7f7;
+      --white:#ffffff;
+      --text:#222;
+      --card:#ffffff;
+      --trans:0.3s ease;
+    }
+
+    /* DARK MODE */
+    body.dark{
+      --light:#0e1010;
+      --text:#f1f1f1;
+      --card:#1b1f1f;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:var(--light);
+      color:var(--text);
+      transition:var(--trans);
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.55);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      color:white;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    #menu-btn, #dark-btn{
+      background:none;
+      border:none;
+      color:white;
+      font-size:22px;
+      cursor:pointer;
+      margin-left:10px;
+    }
+
+    #side-menu{
+      position:fixed;
+      top:0;
+      right:-280px;
+      width:260px;
+      height:100%;
+      background:var(--dark);
+      padding:20px;
+      transition:var(--trans);
+      z-index:2000;
+    }
+
+    #side-menu.active{ right:0; }
+
+    #close-btn{
+      color:white;
+      font-size:22px;
+      cursor:pointer;
+      margin-bottom:20px;
+    }
+
+    #side-menu ul{ list-style:none; }
+
+    #side-menu ul li{ margin:18px 0; }
+
+    #side-menu ul li a{
+      color:white;
+      text-decoration:none;
+      font-size:18px;
+    }
+
+    #side-menu ul li a:hover{ color:var(--primary); }
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') center/cover no-repeat;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero h1{ font-size:55px; margin-bottom:15px; }
+    .hero p{ max-width:650px; margin-bottom:25px; font-size:18px; }
+
+    .btn{
+      background:var(--primary);
+      color:white;
+      padding:12px 22px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      text-decoration:none;
+    }
+
+    section{
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    .title{
+      font-size:34px;
+      margin-bottom:40px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    input, select, textarea{
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      width:100%;
+      margin-top:10px;
+      background:transparent;
+      color:var(--text);
+    }
+
+    textarea{ height:100px; }
+
+    .booking{
+      max-width:900px;
+      margin:auto;
+      background:var(--card);
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+      margin-top:20px;
+    }
+
+    footer{
+      background:var(--dark);
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">TripBoss</div>
+    <div>
+      <button id="dark-btn"><i class="fas fa-moon"></i></button>
+      <button id="menu-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <div id="side-menu">
+    <div id="close-btn"><i class="fas fa-times"></i></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li><a href="About.html">About</a></li>
+      <li><a href="Galllery.html">Gallery</a></li>
+      <li><a href="Blog.html">Blog</a></li>
+       <li><a href="contact.html">Conatct</a></li>
+    </ul>
+  </div>
+
+  <header class="hero" id="home">
+    <h1>Plan Your Dream Trip</h1>
+    <p>Book your travel easily and explore the world with comfort.</p>
+    <a class="btn" href="#booking">Book Now</a>
+  </header>
+
+  <section id="services">
+    <h2 class="title">Our Services</h2>
+    <div class="grid">
+      <div class="card">✈️ Flight Booking</div>
+      <div class="card">🏨 Hotel Booking</div>
+      <div class="card">🚗 Transport</div>
+      <div class="card">🗺️ Tour Guide</div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2 class="title">Booking Form</h2>
+    <div class="booking">
+      <form>
+        <div class="form-grid">
+          <input type="text" placeholder="Full Name">
+          <input type="email" placeholder="Email">
+          <input type="tel" placeholder="Phone">
+          <select>
+            <option>Destination</option>
+            <option>Dubai</option>
+            <option>Paris</option>
+          </select>
+          <input type="date">
+          <input type="number" placeholder="People">
+        </div>
+        <textarea placeholder="Message"></textarea>
+        <br><br>
+        <button class="btn" type="submit">Confirm</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2026 TripBoss</footer>
+
+  <script>
+    const menuBtn=document.getElementById('menu-btn');
+    const sideMenu=document.getElementById('side-menu');
+    const closeBtn=document.getElementById('close-btn');
+    const darkBtn=document.getElementById('dark-btn');
+
+    menuBtn.onclick=()=>sideMenu.classList.add('active');
+    closeBtn.onclick=()=>sideMenu.classList.remove('active');
+
+    darkBtn.onclick=()=>{
+      document.body.classList.toggle('dark');
+    }
+  </script>
+
+</body>
+</html>

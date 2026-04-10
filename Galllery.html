@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Box - Gallery</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f7f7f7;
+  color:#0e1010;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#0e1010;
+  color:#fff;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+  color:#1ec6b6;
+}
+
+.menu-btn{
+  font-size:26px;
+  cursor:pointer;
+  display:none;
+  color:#fff;
+  margin-left:auto;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#fff;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#1ec6b6;
+}
+
+/* ================= SIDEBAR (RIGHT SIDE FIX) ================= */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:260px;
+  height:100%;
+  background:#0e1010;
+  padding:20px;
+  transition:0.4s;
+  z-index:2000;
+}
+
+.sidebar.active{
+  right:0;
+}
+
+.sidebar h2{
+  color:#1ec6b6;
+  margin-bottom:20px;
+}
+
+.sidebar a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px solid #222;
+}
+
+.sidebar a:hover{
+  color:#1ec6b6;
+}
+
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:1500;
+}
+
+.overlay.active{display:block;}
+
+/* ================= GALLERY ================= */
+#gallery{
+  padding:60px 20px;
+}
+
+.title-wrap{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.sm-title{
+  color:#1ec6b6;
+  font-size:18px;
+}
+
+.lg-title{
+  font-size:32px;
+}
+
+.gallery-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+.gallery-item img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.1);
+}
+
+.img-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:0.4s;
+  font-size:20px;
+}
+
+.gallery-item:hover .img-overlay{
+  opacity:1;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#0e1010;
+  color:#fff;
+  padding:50px 20px 20px;
+  margin-top:50px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.footer-box h3{
+  margin-bottom:15px;
+  color:#1ec6b6;
+}
+
+.footer-box p,
+.footer-box a{
+  font-size:14px;
+  color:#ccc;
+  text-decoration:none;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  padding-top:15px;
+  border-top:1px solid #333;
+  font-size:13px;
+  color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .menu-btn{display:block;}
+  .gallery-row{grid-template-columns:1fr;}
+  .footer-container{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- SIDEBAR RIGHT -->
+<div class="sidebar" id="sidebar">
+  <h2>Trip Box</h2>
+  <a href="index.html">Home</a>
+  <a href="blog.html">Blog</a>
+  <a href="Galllery.html">Gallery</a>
+  <li><a href="About.html">About</a></li>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Trip Box</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="Galllery.html">Gallery</a></li>
+       <a href="About.html">About</a><br>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+<div class="title-wrap">
+  <h2 class="sm-title">Explore Photos</h2>
+  <h3 class="lg-title">Gallery</h3>
+</div>
+
+<div class="gallery-row">
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">Beach</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">Mountain</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">City</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">Sunset</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">Forest</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=800&q=80">
+    <div class="img-overlay">Snow Trip</div>
+  </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>About</h3>
+      <p>Trip Box is your travel blog and gallery platform.</p>
+    </div>
+    <div class="footer-box">
+      <h3>Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="Blog.html">Blog</a><br>
+      <a href="Galllery.html">Gallery</a><br>
+      <a href="About.html">About</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: info@tripbox.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Trip Box</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
